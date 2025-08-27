@@ -1,0 +1,33 @@
+package commands 
+
+import (
+	"github.com/spiron09/pokedexcli/internal/types"
+)
+
+func GetCommands() map[string]types.CliCommand {
+
+	var mp = map[string]types.CliCommand{
+		"exit": {
+			Name:        "exit",
+			Description: "Exit the pokedex",
+			Callback:    CommandExit,
+		},
+		"help": {
+			Name:        "help",
+			Description: "Displays a help message",
+			Callback:    CommandHelp,
+		},
+		"map": {
+			Name:        "map",
+			Description: "Displays 20 locations",
+			Callback:    CommandMap,
+		},
+		"mapb": {
+			Name:        "mapb",
+			Description: "Displays the previous 20 locations",
+			Callback:    CommandMapBack,
+		},
+	}
+
+	return mp
+}
