@@ -35,13 +35,16 @@ func CommandMap(c* types.Config) error {
 
 	unmarshalerr := json.Unmarshal(body,&decodedBody)
 
-	if err != nil {
+	if unmarshalerr != nil {
 		log.Fatal(unmarshalerr)
 	}
 
-	c.Previous = c.Next
+	c.Previous = decodedBody.Previous
 	c.Next = decodedBody.Next
-
+	// fmt.Println("Body Prev: ",decodedBody.Previous)
+	// fmt.Println("Next: ", c.Next)
+	// fmt.Println("Prev: ", c.Previous)
+	// fmt.Println()
 	for _ , res := range decodedBody.Results {
 		fmt.Println(res.Name)
 	}

@@ -1,10 +1,53 @@
 package commands
 
 import (
+	"encoding/json"
+	"io"
+	"fmt"
+	"net/http"
+	"log"
 	"github.com/spiron09/pokedexcli/internal/types"
 )
 
 func CommandMapBack(c* types.Config) error {
-	
+	if c.Previous == "" {
+		return fmt.Errorf("you're on the first page")
+	}
+
+	res,err := http.Get(c.Previous)
+
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	body,err := io.ReadAll(res.Body)
+
+	if res.StatusCode > 299 {
+		log.Fatalf("Reponse failed with status code: %d and\nbody: %s\n",res.StatusCode,body)
+	}
+
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	decodedBody := types.LocationAreaResp{}
+
+	unmarshalerr := json.Unmarshal(body,&decodedBody)
+
+	if unmarshalerr != nil {
+		log.Fatal(unmarshalerr)
+	}
+
+	c.Next = c.Previous
+	c.Previous = decodedBody.Previous
+
+	// fmt.Println("Next: ", c.Next)
+	// fmt.Println("Prev: ", c.Previous)
+	// fmt.Println()
+
+	for _ , res := range decodedBody.Results {
+		fmt.Println(res.Name)
+	}
+
 	return nil
 }
