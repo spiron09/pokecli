@@ -1,13 +1,18 @@
-package repl 
+package repl
+
 import (
 	"bufio"
-	"os"
 	"fmt"
+	"os"
+	"time"
+
 	"github.com/spiron09/pokedexcli/internal/commands"
+	"github.com/spiron09/pokedexcli/internal/pokecache"
 	"github.com/spiron09/pokedexcli/internal/types"
 )
 func StartRepl() {
 	cfg := types.Config{
+		Cache: pokecache.NewCache(30*time.Second),
 		Next: "",
 		Previous: "",
 	}
