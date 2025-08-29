@@ -5,7 +5,7 @@ import (
 	"github.com/spiron09/pokedexcli/internal/types"
 )
 
-func CommandHelp(c *types.Config) error {
+func CommandHelp(c *types.Config, params []string) error {
 	fmt.Println()
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage:")

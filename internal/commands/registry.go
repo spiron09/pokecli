@@ -27,6 +27,11 @@ func GetCommands() map[string]types.CliCommand {
 			Description: "Displays the previous 20 locations",
 			Callback:    CommandMapBack,
 		},
+		"explore": {
+			Name: "explore",
+			Description: "Displays the pokemons present in a location",
+			Callback: CommandExplore,
+		},
 	}
 
 	return mp

@@ -9,7 +9,7 @@ import (
 	"github.com/spiron09/pokedexcli/internal/types"
 )
 
-func CommandMapBack(c* types.Config) error {
+func CommandMapBack(c* types.Config,params []string) error {
 	if c.Previous == "" {
 		return fmt.Errorf("you're on the first page")
 	}

@@ -9,7 +9,7 @@ import (
 	"github.com/spiron09/pokedexcli/internal/types"
 )
 
-func CommandMap(c* types.Config) error {
+func CommandMap(c* types.Config,params []string) error {
 	//first call
 	if c.Next == "" {
 		c.Next = "https://pokeapi.co/api/v2/location-area?offset=0&limit=20"

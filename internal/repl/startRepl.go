@@ -30,7 +30,7 @@ func StartRepl() {
 
 		command, exists := commands.GetCommands()[commandName]
 		if exists {
-			err := command.Callback(&cfg)
+			err := command.Callback(&cfg,words[1:])
 			if err != nil {
 				fmt.Println(err)
 			}
