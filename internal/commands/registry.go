@@ -37,6 +37,11 @@ func GetCommands() map[string]types.CliCommand {
 			Description: "Allows user to catch a pokemon",
 			Callback: CommandCatch,
 		},
+		"inspect": {
+			Name: "inspect",
+			Description: "Shows information about a pokemon",
+			Callback: CommandInspect,
+		},
 	}
 
 	return mp

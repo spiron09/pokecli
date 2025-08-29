@@ -70,6 +70,7 @@ func CommandCatch(c* types.Config, params []string) error {
 		if float64(roll) <= chance {
 			//pokemon caught
 			fmt.Printf("%s was caught!\n",pokemonName)
+			fmt.Println("You may now inspect it with the inspect command.")
 			(*c.Pokedex)[pokemonName] = decodedBody
 			
 		} else {
@@ -77,7 +78,7 @@ func CommandCatch(c* types.Config, params []string) error {
 		}
 
 	} else {
-		
+
 		decodedBody, err := types.UnmarshalPokemonResp(data)
 
 		if err != nil {
