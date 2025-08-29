@@ -12,6 +12,7 @@ import (
 )
 func StartRepl() {
 	cfg := types.Config{
+		Pokedex: &map[string]types.PokemonResp{},
 		Cache: pokecache.NewCache(30*time.Second),
 		Next: "",
 		Previous: "",
